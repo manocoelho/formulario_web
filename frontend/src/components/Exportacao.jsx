@@ -13,7 +13,12 @@ export default function Exportacao() {
         const dadosFormatados = data.map(item => {
           const formatado = { ...item };
           Object.keys(formatado).forEach(key => {
-            if (Array.isArray(formatado[key])) {
+            if (key === 'atividades_desenvolvidas' && Array.isArray(formatado[key])) {
+              // Formata a lista de atividades de forma legível na planilha
+              formatado[key] = formatado[key]
+                .map((a, i) => `${i + 1}) Atividade: ${a.atividade || '-'} | Documentos: ${a.documentos || '-'}`)
+                .join('\n');
+            } else if (Array.isArray(formatado[key])) {
               formatado[key] = formatado[key].join(', ');
             } else if (typeof formatado[key] === 'object' && formatado[key] !== null) {
               formatado[key] = JSON.stringify(formatado[key]);

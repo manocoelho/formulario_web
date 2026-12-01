@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { HelpCircle, ExternalLink } from 'lucide-react';
+import { HelpCircle, ExternalLink, Plus, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 // Componente reutilizável para o ícone de interrogação com o texto flutuante (Tooltip)
@@ -20,7 +20,8 @@ export default function FormularioPesquisa() {
 
   const [formData, setFormData] = useState({
     nucleoId: '', situacao: '', vigenciaInicio: '', vigenciaFim: '',
-    escopo: '', coordenadorSelecionado: '', atividades: '',
+    escopo: '', coordenadorSelecionado: '',
+    atividades: [{ atividade: '', documentos: '' }],
     
     procedencia: [], detalheProcedencia: '', 
     originais: [], especifiqueOriginais: '', 
@@ -72,6 +73,28 @@ export default function FormularioPesquisa() {
     } else {
       setFormData(prev => ({ ...prev, [name]: value }));
     }
+  };
+
+  // Atividades desenvolvidas: lista dinâmica de pares { atividade, documentos }
+  const handleAtividadeChange = (index, campo, valor) => {
+    setFormData(prev => ({
+      ...prev,
+      atividades: prev.atividades.map((item, i) => (i === index ? { ...item, [campo]: valor } : item))
+    }));
+  };
+
+  const adicionarAtividade = () => {
+    setFormData(prev => ({
+      ...prev,
+      atividades: [...prev.atividades, { atividade: '', documentos: '' }]
+    }));
+  };
+
+  const removerAtividade = (index) => {
+    setFormData(prev => ({
+      ...prev,
+      atividades: prev.atividades.filter((_, i) => i !== index)
+    }));
   };
 
   const coordenadoresUnicos = [...new Set(
@@ -203,11 +226,61 @@ export default function FormularioPesquisa() {
         </div>
         <textarea name="escopo" onChange={handleChange} className="w-full border p-2 rounded mb-6 outline-none focus:border-blue-500" rows="3"></textarea>
 
-        <div className="flex items-center mb-2">
-          <label className="block font-semibold">Atividades desenvolvidas</label>
-          <TooltipInfo texto="Informe as principais ações realizadas ou em execução, como pesquisa documental, catalogação, digitalização, entrevistas, etc." />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+          <div className="flex items-center">
+            <label className="block font-semibold">Atividades desenvolvidas</label>
+            <TooltipInfo texto="Informe as principais ações realizadas ou em execução, como pesquisa documental, catalogação, digitalização, entrevistas, etc." />
+          </div>
+          <div className="hidden md:flex items-center">
+            <label className="block font-semibold">Documentos provenientes da atividade</label>
+            <TooltipInfo texto="Informe os documentos e dados gerados a partir da atividade ao lado, como relatórios, fotografias, transcrições, planilhas, mapas, etc." />
+          </div>
         </div>
-        <textarea name="atividades" onChange={handleChange} className="w-full border p-2 rounded outline-none focus:border-blue-500" rows="3"></textarea>
+
+        {formData.atividades.map((item, index) => (
+          <div key={index} className="relative grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <textarea
+                value={item.atividade}
+                onChange={(e) => handleAtividadeChange(index, 'atividade', e.target.value)}
+                placeholder={`Atividade ${index + 1}`}
+                className="w-full border p-2 rounded outline-none focus:border-blue-500"
+                rows="3"
+              ></textarea>
+            </div>
+            <div>
+              <div className="flex items-center mb-2 md:hidden">
+                <label className="block font-semibold">Documentos provenientes da atividade</label>
+              </div>
+              <textarea
+                value={item.documentos}
+                onChange={(e) => handleAtividadeChange(index, 'documentos', e.target.value)}
+                placeholder={`Documentos provenientes da atividade ${index + 1}`}
+                className="w-full border p-2 rounded outline-none focus:border-blue-500"
+                rows="3"
+              ></textarea>
+            </div>
+            {formData.atividades.length > 1 && (
+              <button
+                type="button"
+                onClick={() => removerAtividade(index)}
+                className="absolute -right-3 -top-3 bg-white border border-red-300 text-red-600 hover:bg-red-50 rounded-full p-1 shadow-sm"
+                title="Remover esta atividade"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+        ))}
+
+        <button
+          type="button"
+          onClick={adicionarAtividade}
+          className="flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-900 hover:underline"
+        >
+          <Plus size={16} />
+          Adicionar nova atividade
+        </button>
       </section>
 
       {/* 2. Procedência e Originais */}

@@ -15,11 +15,19 @@ exports.getNucleos = async (req, res) => {
 exports.submitForm = async (req, res) => {
     const data = req.body;
 
+    // Lista de atividades: [{ atividade, documentos }], descartando linhas totalmente vazias
+    const atividadesDesenvolvidas = (Array.isArray(data.atividades) ? data.atividades : [])
+        .map(item => ({
+            atividade: (item?.atividade || '').trim(),
+            documentos: (item?.documentos || '').trim()
+        }))
+        .filter(item => item.atividade || item.documentos);
+
     try {
         const query = `
             INSERT INTO formularios (
                 nucleo_id, coordenador_selecionado, situacao, vigencia_inicio, vigencia_fim,
-                escopo, atividades, procedencia, detalhe_procedencia, originais, especifique_originais,
+                escopo, atividades_desenvolvidas, procedencia, detalhe_procedencia, originais, especifique_originais,
                 genero, outro_genero, outros_dados, detalhe_outros_dados, dados_produzidos, outro_dado_produzido, formatos_digitais,
                 dados_pessoais, dados_sensiveis, medidas_eticas, detalhe_outra_medida, titularidade, detalhe_titularidade,
                 local_armazenamento, outro_local_armazenamento, responsavel_armazenamento, outro_responsavel_armazenamento,
@@ -41,7 +49,7 @@ exports.submitForm = async (req, res) => {
             data.vigenciaInicio || null,
             data.vigenciaFim || null,
             data.escopo,
-            data.atividades,
+            JSON.stringify(atividadesDesenvolvidas),
             JSON.stringify(data.procedencia || []),
             data.detalheProcedencia,
             JSON.stringify(data.originais || []),
