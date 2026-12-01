@@ -93,10 +93,53 @@ exports.submitForm = async (req, res) => {
 };
 
 // Busca todos os formulários preenchidos, cruzando com o nome do núcleo
+// Lista as colunas na ordem do formulário para que a exportação siga a sequência correta
 exports.getFormularios = async (req, res) => {
     try {
         const query = `
-            SELECT f.*, n.nome AS nucleo_nome 
+            SELECT
+                f.id,
+                f.nucleo_id,
+                n.nome AS nucleo_nome,
+                f.coordenador_selecionado,
+                f.situacao,
+                f.vigencia_inicio,
+                f.vigencia_fim,
+                f.escopo,
+                f.atividades_desenvolvidas,
+                f.procedencia,
+                f.detalhe_procedencia,
+                f.originais,
+                f.especifique_originais,
+                f.genero,
+                f.outro_genero,
+                f.outros_dados,
+                f.detalhe_outros_dados,
+                f.dados_produzidos,
+                f.outro_dado_produzido,
+                f.formatos_digitais,
+                f.dados_pessoais,
+                f.dados_sensiveis,
+                f.medidas_eticas,
+                f.detalhe_outra_medida,
+                f.titularidade,
+                f.detalhe_titularidade,
+                f.local_armazenamento,
+                f.outro_local_armazenamento,
+                f.responsavel_armazenamento,
+                f.outro_responsavel_armazenamento,
+                f.condicao_acesso,
+                f.controle_acesso,
+                f.outra_medida_seguranca,
+                f.realiza_backup,
+                f.periodicidade_backup,
+                f.local_backup,
+                f.detalhe_local_backup,
+                f.espaco_armazenamento_valor,
+                f.espaco_armazenamento_unidade,
+                f.prioridade_preservacao,
+                f.necessidade_ampliacao,
+                f.criado_em
             FROM formularios f
             LEFT JOIN nucleos n ON f.nucleo_id = n.id
             ORDER BY f.criado_em DESC
