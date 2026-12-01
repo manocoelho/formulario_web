@@ -33,14 +33,20 @@ exports.submitForm = async (req, res) => {
                 local_armazenamento, outro_local_armazenamento, responsavel_armazenamento, outro_responsavel_armazenamento,
                 condicao_acesso, controle_acesso, outra_medida_seguranca, realiza_backup, periodicidade_backup,
                 local_backup, detalhe_local_backup, espaco_armazenamento_valor, espaco_armazenamento_unidade,
-                prioridade_preservacao, necessidade_ampliacao
+                necessidade_ampliacao
             ) VALUES (
                 $1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
                 $11, $12, $13, $14, $15, $16, $17, $18, $19, $20,
                 $21, $22, $23, $24, $25, $26, $27, $28, $29, $30,
-                $31, $32, $33, $34, $35, $36, $37, $38, $39
+                $31, $32, $33, $34, $35, $36, $37, $38
             ) RETURNING id;
         `;
+
+        const espacoValor = data.espacoArmazenamentoValor !== '' && data.espacoArmazenamentoValor !== undefined
+            ? data.espacoArmazenamentoValor
+            : null;
+        const espacoUnidade = espacoValor ? (data.espacoArmazenamentoUnidade || 'GB') : null;
+        const periodicidadeBackup = data.realizaBackup === 'Não' ? '' : (data.periodicidadeBackup || '');
 
         const values = [
             data.nucleoId || null,
@@ -59,7 +65,7 @@ exports.submitForm = async (req, res) => {
             JSON.stringify(data.outrosDados || []),
             data.detalheOutrosDados,
             JSON.stringify(data.dadosProduzidos || []),
-            data.outroDadoProduzido, // <-- A nova variável inserida aqui
+            (data.dadosProduzidos || []).includes('Outro') ? data.outroDadoProduzido : '',
             data.formatosDigitais,
             data.dadosPessoais,
             data.dadosSensiveis,
@@ -68,19 +74,20 @@ exports.submitForm = async (req, res) => {
             JSON.stringify(data.titularidade || []),
             data.detalheTitularidade,
             JSON.stringify(data.localArmazenamento || []),
-            data.outroLocalArmazenamento,
+            (data.localArmazenamento || []).includes('Outro Local') ? data.outroLocalArmazenamento : '',
             data.responsavelArmazenamento,
-            data.outroResponsavelArmazenamento,
+            data.responsavelArmazenamento === 'Outro responsável' ? data.outroResponsavelArmazenamento : '',
             data.condicaoAcesso,
             JSON.stringify(data.controleAcesso || []),
-            data.outraMedidaSeguranca,
+            (data.controleAcesso || []).includes('Outra medida de segurança') ? data.outraMedidaSeguranca : '',
             data.realizaBackup,
-            data.periodicidadeBackup,
+            periodicidadeBackup,
             JSON.stringify(data.localBackup || []),
-            data.detalheLocalBackup,
-            data.espacoArmazenamentoValor,
-            data.espacoArmazenamentoUnidade,
-            data.prioridadePreservacao,
+            (data.localBackup || []).some(loc => ['Instituição parceira', 'Outra unidade física', 'Outro local'].includes(loc))
+                ? data.detalheLocalBackup
+                : '',
+            espacoValor,
+            espacoUnidade,
             data.necessidadeAmpliacao
         ];
 
@@ -99,7 +106,6 @@ exports.getFormularios = async (req, res) => {
         const query = `
             SELECT
                 f.id,
-                f.nucleo_id,
                 n.nome AS nucleo_nome,
                 f.coordenador_selecionado,
                 f.situacao,
@@ -137,7 +143,6 @@ exports.getFormularios = async (req, res) => {
                 f.detalhe_local_backup,
                 f.espaco_armazenamento_valor,
                 f.espaco_armazenamento_unidade,
-                f.prioridade_preservacao,
                 f.necessidade_ampliacao,
                 f.criado_em
             FROM formularios f

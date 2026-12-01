@@ -6,7 +6,6 @@ import { FileSpreadsheet, FileText, FileDown } from 'lucide-react';
 
 const ROTULOS_CAMPOS = {
   id: 'ID',
-  nucleo_id: 'ID do Núcleo',
   nucleo_nome: 'Nome do Núcleo',
   coordenador_selecionado: 'Coordenador(a)',
   situacao: 'Situação do Núcleo',
@@ -44,7 +43,6 @@ const ROTULOS_CAMPOS = {
   detalhe_local_backup: 'Detalhamento do Local do Backup',
   espaco_armazenamento_valor: 'Espaço Utilizado (Valor)',
   espaco_armazenamento_unidade: 'Espaço Utilizado (Unidade)',
-  prioridade_preservacao: 'Prioridade de Preservação',
   necessidade_ampliacao: 'Necessidade de Ampliação',
   criado_em: 'Data do Registo'
 };

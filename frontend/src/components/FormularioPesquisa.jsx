@@ -71,7 +71,13 @@ export default function FormularioPesquisa() {
         [name]: checked ? [...prev[name], value] : prev[name].filter(item => item !== value)
       }));
     } else {
-      setFormData(prev => ({ ...prev, [name]: value }));
+      setFormData(prev => {
+        const atualizado = { ...prev, [name]: value };
+        if (name === 'realizaBackup' && value === 'Não') {
+          atualizado.periodicidadeBackup = '';
+        }
+        return atualizado;
+      });
     }
   };
 
@@ -475,11 +481,22 @@ export default function FormularioPesquisa() {
           </div>
           <div>
             <div className="flex items-center mb-2">
-              <label className="block font-semibold">Periodicidade do backup*</label>
+              <label className="block font-semibold">
+                Periodicidade do backup{formData.realizaBackup !== 'Não' ? '*' : ''}
+              </label>
               <TooltipInfo texto="Informe a frequência real com que as cópias de segurança são atualizadas." />
             </div>
-            <select name="periodicidadeBackup" onChange={handleChange} className="w-full border p-2 rounded outline-none focus:border-blue-500" required>
-              <option value="">Selecione a periodicidade</option>
+            <select
+              name="periodicidadeBackup"
+              value={formData.periodicidadeBackup}
+              onChange={handleChange}
+              disabled={formData.realizaBackup === 'Não'}
+              required={formData.realizaBackup !== 'Não'}
+              className="w-full border p-2 rounded outline-none focus:border-blue-500 disabled:bg-gray-200 disabled:text-gray-500 disabled:cursor-not-allowed"
+            >
+              <option value="">
+                {formData.realizaBackup === 'Não' ? 'Não se aplica (sem backup)' : 'Selecione a periodicidade'}
+              </option>
               {['Diário', 'Semanal', 'Quinzenal', 'Mensal', 'Trimestral', 'Semestral', 'Anual', 'Eventual'].map(opt => (
                 <option key={opt} value={opt}>{opt}</option>
               ))}
@@ -510,7 +527,7 @@ export default function FormularioPesquisa() {
             </div>
             <div className="flex">
               <input type="number" name="espacoArmazenamentoValor" onChange={handleChange} className="w-2/3 border p-2 rounded-l outline-none focus:border-blue-500" placeholder="Ex: 500" />
-              <select name="espacoArmazenamentoUnidade" onChange={handleChange} className="w-1/3 border p-2 rounded-r bg-gray-100 outline-none focus:border-blue-500">
+              <select name="espacoArmazenamentoUnidade" value={formData.espacoArmazenamentoUnidade} onChange={handleChange} className="w-1/3 border p-2 rounded-r bg-gray-100 outline-none focus:border-blue-500">
                 <option value="MB">MB</option>
                 <option value="GB">GB</option>
                 <option value="TB">TB</option>
