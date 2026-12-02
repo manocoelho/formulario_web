@@ -21,7 +21,7 @@ export default function FormularioPesquisa() {
   const [formData, setFormData] = useState({
     nucleoId: '', situacao: '', vigenciaInicio: '', vigenciaFim: '',
     escopo: '', coordenadorSelecionado: '',
-    atividades: [{ atividade: '', documentos: '' }],
+    atividades: [{ atividade: '', documentos: '', situacao: '' }],
     
     procedencia: [], detalheProcedencia: '', 
     originais: [], especifiqueOriginais: '', 
@@ -81,7 +81,7 @@ export default function FormularioPesquisa() {
     }
   };
 
-  // Atividades desenvolvidas: lista dinâmica de pares { atividade, documentos }
+  // Atividades desenvolvidas: lista dinâmica de { atividade, documentos, situacao }
   const handleAtividadeChange = (index, campo, valor) => {
     setFormData(prev => ({
       ...prev,
@@ -92,7 +92,7 @@ export default function FormularioPesquisa() {
   const adicionarAtividade = () => {
     setFormData(prev => ({
       ...prev,
-      atividades: [...prev.atividades, { atividade: '', documentos: '' }]
+      atividades: [...prev.atividades, { atividade: '', documentos: '', situacao: '' }]
     }));
   };
 
@@ -232,39 +232,63 @@ export default function FormularioPesquisa() {
         </div>
         <textarea name="escopo" onChange={handleChange} className="w-full border p-2 rounded mb-6 outline-none focus:border-blue-500" rows="3"></textarea>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
-          <div className="flex items-center">
+        <div className="hidden md:grid md:grid-cols-12 gap-4 mb-2">
+          <div className="md:col-span-5 flex items-center">
             <label className="block font-semibold">Atividades desenvolvidas</label>
-            <TooltipInfo texto="Informe as principais ações realizadas ou em execução, como pesquisa documental, catalogação, digitalização, entrevistas, etc." />
+            <TooltipInfo texto="Informe as principais atividades já realizadas ou em execução no âmbito do núcleo (definidas a partir de seu escopo), tais como: pesquisa documental, organização de acervos, catalogação, digitalização, entrevistas, transcrição, registro fotográfico, pesquisa de campo, georreferenciamento, elaboração de mapas, produção de materiais educativos e preparação de arquivos para preservação e acesso." />
           </div>
-          <div className="hidden md:flex items-center">
-            <label className="block font-semibold">Documentos provenientes da atividade</label>
-            <TooltipInfo texto="Informe os documentos e dados gerados a partir da atividade ao lado, como relatórios, fotografias, transcrições, planilhas, mapas, etc." />
+          <div className="md:col-span-4 flex items-center">
+            <label className="block font-semibold">Documento produzido</label>
+            <TooltipInfo texto="Para cada atividade informada, identifique o(s) tipo(s) de documento(s) produzido(s) ou em produção que registram, subsidiam e dão suporte às ações (ex.: manual de orientação, relatório de pesquisa, arquivos digitais em PDF, arquivos de áudio e transcrições, instrumento de pesquisa)." />
+          </div>
+          <div className="md:col-span-3 flex items-center">
+            <label className="block font-semibold">Situação/Estágio</label>
+            <TooltipInfo texto="Indique o estágio em que se encontram a atividade e o desenvolvimento do documento (ex.: para 'organização de acervos' com 'manual de orientação', Situação/Estágio 'Concluída')." />
           </div>
         </div>
 
         {formData.atividades.map((item, index) => (
-          <div key={index} className="relative grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-            <div>
+          <div key={index} className="relative grid grid-cols-1 md:grid-cols-12 gap-4 mb-4 p-3 md:p-0 bg-white md:bg-transparent border md:border-0 rounded">
+            <div className="md:col-span-5">
+              <div className="flex items-center mb-2 md:hidden">
+                <label className="block font-semibold">Atividades desenvolvidas</label>
+                <TooltipInfo texto="Informe as principais atividades já realizadas ou em execução no âmbito do núcleo, tais como: pesquisa documental, organização de acervos, catalogação, digitalização, entrevistas, transcrição, registro fotográfico, pesquisa de campo, georreferenciamento, elaboração de mapas, produção de materiais educativos e preparação de arquivos para preservação e acesso." />
+              </div>
               <textarea
                 value={item.atividade}
                 onChange={(e) => handleAtividadeChange(index, 'atividade', e.target.value)}
-                placeholder={`Atividade ${index + 1}`}
-                className="w-full border p-2 rounded outline-none focus:border-blue-500"
-                rows="3"
+                placeholder="Ex.: Organização de acervos"
+                className="w-full border p-2 rounded outline-none focus:border-blue-500 bg-white"
+                rows="2"
               ></textarea>
             </div>
-            <div>
+            <div className="md:col-span-4">
               <div className="flex items-center mb-2 md:hidden">
-                <label className="block font-semibold">Documentos provenientes da atividade</label>
+                <label className="block font-semibold">Documento produzido</label>
+                <TooltipInfo texto="Para cada atividade informada, identifique o(s) tipo(s) de documento(s) produzido(s) ou em produção que registram, subsidiam e dão suporte às ações." />
               </div>
               <textarea
                 value={item.documentos}
                 onChange={(e) => handleAtividadeChange(index, 'documentos', e.target.value)}
-                placeholder={`Documentos provenientes da atividade ${index + 1}`}
-                className="w-full border p-2 rounded outline-none focus:border-blue-500"
-                rows="3"
+                placeholder="Ex.: Manual de orientação"
+                className="w-full border p-2 rounded outline-none focus:border-blue-500 bg-white"
+                rows="2"
               ></textarea>
+            </div>
+            <div className="md:col-span-3">
+              <div className="flex items-center mb-2 md:hidden">
+                <label className="block font-semibold">Situação/Estágio</label>
+                <TooltipInfo texto="Indique o estágio em que se encontram a atividade e o desenvolvimento do documento." />
+              </div>
+              <select
+                value={item.situacao}
+                onChange={(e) => handleAtividadeChange(index, 'situacao', e.target.value)}
+                className="w-full border p-2 rounded outline-none focus:border-blue-500 bg-white h-[66px]"
+              >
+                <option value="">Selecione</option>
+                <option value="Em execução">Em execução</option>
+                <option value="Concluída">Concluída</option>
+              </select>
             </div>
             {formData.atividades.length > 1 && (
               <button

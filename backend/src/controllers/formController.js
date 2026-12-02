@@ -15,13 +15,14 @@ exports.getNucleos = async (req, res) => {
 exports.submitForm = async (req, res) => {
     const data = req.body;
 
-    // Lista de atividades: [{ atividade, documentos }], descartando linhas totalmente vazias
+    // Lista de atividades: [{ atividade, documentos, situacao }], descartando linhas totalmente vazias
     const atividadesDesenvolvidas = (Array.isArray(data.atividades) ? data.atividades : [])
         .map(item => ({
             atividade: (item?.atividade || '').trim(),
-            documentos: (item?.documentos || '').trim()
+            documentos: (item?.documentos || '').trim(),
+            situacao: (item?.situacao || '').trim()
         }))
-        .filter(item => item.atividade || item.documentos);
+        .filter(item => item.atividade || item.documentos || item.situacao);
 
     try {
         const query = `

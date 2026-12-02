@@ -39,8 +39,65 @@ export default function GuiaInicial({ somenteLeitura = false }) {
             <li><strong>Situação do núcleo:</strong> Informe se as atividades estão em andamento ou encerradas. Considere a situação da pesquisa ou da etapa diagnosticada, inclusive quando houver documentos e dados de atividades já concluídas.</li>
             <li><strong>Vigência — início e fim:</strong> Informe as datas de início e término do núcleo ou da etapa de pesquisa abrangida pelo diagnóstico. Utilize os registros institucionais disponíveis. Quando não houver encerramento definido, deixe o campo final em branco, se permitido, e esclareça a situação no detalhamento. Identifique expressamente as datas que forem apenas previsões. A vigência individual da bolsa deve ser distinguida do período de funcionamento do núcleo.</li>
             <li><strong>Escopo:</strong> Descreva o tema, os objetivos e os limites da pesquisa. Identifique os acervos, as coleções, os períodos históricos e os espaços estudados, conforme o caso. Podem ser mencionados, por exemplo, as coleções audiovisuais, as revistas Ilustração e Manaíra, os sítios arqueológicos, os lugares de memória e consciência, os documentos sobre educação patrimonial ou os registros relacionados à Mata da Falésia de Cabo Branco.</li>
-            <li><strong>Atividades desenvolvidas:</strong> Informe as principais ações realizadas ou em execução, como pesquisa documental, organização de acervos, catalogação, digitalização, entrevistas, transcrição, registro fotográfico, pesquisa de campo, georreferenciamento, elaboração de mapas, produção de materiais educativos e preparação de arquivos para preservação e acesso. Quando pertinente, indique o estágio da digitalização e da descrição dos documentos.</li>
-            <li><strong>Documentos provenientes da atividade:</strong> Para cada atividade informada, indique ao lado os documentos e dados gerados a partir dela, como relatórios, fotografias, transcrições, planilhas, mapas ou bases de dados. Utilize a opção "Adicionar nova atividade" para registrar quantas atividades forem necessárias.</li>
+            <li>
+              <strong>Atividades desenvolvidas e documentos produzidos:</strong>
+              <div className="mt-2 space-y-2">
+                <p>
+                  As atividades correspondem às ações realizadas no âmbito do núcleo, definidas a partir de seu escopo de atuação, considerando suas funções, seus objetivos e seus limites de atuação. A execução dessas atividades pode resultar na produção de diferentes tipos de documentos, que registram, subsidiam e dão suporte às ações desenvolvidas.
+                </p>
+                <p>
+                  Nesse sentido, informe as principais atividades já realizadas ou que se encontram em execução, tais como: pesquisa documental; organização de acervos; catalogação; digitalização; entrevistas; transcrição; registro fotográfico; pesquisa de campo; georreferenciamento; elaboração de mapas; produção de materiais educativos; preparação de arquivos para preservação e acesso, entre outras.
+                </p>
+                <p>
+                  Quando pertinente, indique também o estágio em que se encontram as atividades e o desenvolvimento do documento.
+                </p>
+                <p>
+                  Para cada atividade informada, identifique o(s) tipo(s) de documento(s) produzido(s) ou que se encontra(m) em produção, estabelecendo a relação entre as ações desenvolvidas e os respectivos produtos documentais. Utilize a opção &ldquo;Adicionar nova atividade&rdquo; para registrar quantas atividades forem necessárias.
+                </p>
+                <p className="text-sm bg-gray-50 p-3 rounded border border-gray-200">
+                  <strong>Exemplo:</strong> Para a atividade de &ldquo;organização de acervos&rdquo;, foi produzido o documento do tipo &ldquo;manual de orientação&rdquo;, com Situação/Estágio &ldquo;Concluída&rdquo;.
+                </p>
+                <div className="mt-3 overflow-x-auto">
+                  <p className="font-semibold text-sm mb-2 text-blue-900">Exemplo de preenchimento</p>
+                  <table className="w-full text-sm text-left border-collapse border border-gray-200">
+                    <thead className="bg-gray-100 text-gray-800">
+                      <tr>
+                        <th className="p-2 border border-gray-200 font-semibold">Atividade</th>
+                        <th className="p-2 border border-gray-200 font-semibold">Documento produzido</th>
+                        <th className="p-2 border border-gray-200 font-semibold">Situação/Estágio</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td className="p-2 border border-gray-200">Organização de acervos</td>
+                        <td className="p-2 border border-gray-200">Manual de orientação</td>
+                        <td className="p-2 border border-gray-200">Concluída</td>
+                      </tr>
+                      <tr className="bg-gray-50">
+                        <td className="p-2 border border-gray-200">Pesquisa documental</td>
+                        <td className="p-2 border border-gray-200">Relatório de pesquisa</td>
+                        <td className="p-2 border border-gray-200">Concluída</td>
+                      </tr>
+                      <tr>
+                        <td className="p-2 border border-gray-200">Digitalização</td>
+                        <td className="p-2 border border-gray-200">Arquivos digitais em PDF</td>
+                        <td className="p-2 border border-gray-200">Em execução</td>
+                      </tr>
+                      <tr className="bg-gray-50">
+                        <td className="p-2 border border-gray-200">Entrevistas</td>
+                        <td className="p-2 border border-gray-200">Arquivos de áudio e transcrições</td>
+                        <td className="p-2 border border-gray-200">Em execução</td>
+                      </tr>
+                      <tr>
+                        <td className="p-2 border border-gray-200">Descrição documental</td>
+                        <td className="p-2 border border-gray-200">Instrumento de pesquisa</td>
+                        <td className="p-2 border border-gray-200">Em execução</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </li>
           </ul>
         </section>
 

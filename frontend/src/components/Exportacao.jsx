@@ -12,7 +12,7 @@ const ROTULOS_CAMPOS = {
   vigencia_inicio: 'Vigência (Início)',
   vigencia_fim: 'Vigência (Fim)',
   escopo: 'Escopo',
-  atividades_desenvolvidas: 'Atividades Desenvolvidas e Documentos',
+  atividades_desenvolvidas: 'Atividades Desenvolvidas e Documentos Produzidos',
   procedencia: 'Procedência dos Documentos/Dados',
   detalhe_procedencia: 'Detalhamento da Procedência',
   originais: 'Existência das Fontes Originais',
@@ -70,7 +70,7 @@ export default function Exportacao() {
             if (key === 'atividades_desenvolvidas' && Array.isArray(formatado[key])) {
               // Formata a lista de atividades de forma legível na planilha e no PDF
               formatado[key] = formatado[key]
-                .map((a, i) => `${i + 1}) Atividade: ${a.atividade || '-'} | Documentos: ${a.documentos || '-'}`)
+                .map((a, i) => `${i + 1}) Atividade: ${a.atividade || '-'} | Documento produzido: ${a.documentos || '-'} | Situação/Estágio: ${a.situacao || '-'}`)
                 .join('\n');
             } else if (Array.isArray(formatado[key])) {
               formatado[key] = formatado[key].join(', ');
