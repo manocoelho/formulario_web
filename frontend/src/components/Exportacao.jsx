@@ -8,6 +8,8 @@ const ROTULOS_CAMPOS = {
   id: 'ID',
   nucleo_nome: 'Nome do Núcleo',
   coordenador_selecionado: 'Coordenador(a)',
+  mudanca_coordenador: 'Houve mudança de Coordenador?',
+  antigo_coordenador: 'Antigo Coordenador',
   situacao: 'Situação do Núcleo',
   vigencia_inicio: 'Vigência (Início)',
   vigencia_fim: 'Vigência (Fim)',

@@ -27,7 +27,7 @@ exports.submitForm = async (req, res) => {
     try {
         const query = `
             INSERT INTO formularios (
-                nucleo_id, coordenador_selecionado, situacao, vigencia_inicio, vigencia_fim,
+                nucleo_id, coordenador_selecionado, mudanca_coordenador, antigo_coordenador, situacao, vigencia_inicio, vigencia_fim,
                 escopo, atividades_desenvolvidas, procedencia, detalhe_procedencia, originais, especifique_originais,
                 genero, outro_genero, outros_dados, detalhe_outros_dados, dados_produzidos, outro_dado_produzido, formatos_digitais,
                 dados_pessoais, dados_sensiveis, medidas_eticas, detalhe_outra_medida, titularidade, detalhe_titularidade,
@@ -39,7 +39,7 @@ exports.submitForm = async (req, res) => {
                 $1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
                 $11, $12, $13, $14, $15, $16, $17, $18, $19, $20,
                 $21, $22, $23, $24, $25, $26, $27, $28, $29, $30,
-                $31, $32, $33, $34, $35, $36, $37, $38
+                $31, $32, $33, $34, $35, $36, $37, $38, $39, $40
             ) RETURNING id;
         `;
 
@@ -52,6 +52,8 @@ exports.submitForm = async (req, res) => {
         const values = [
             data.nucleoId || null,
             data.coordenadorSelecionado,
+            data.mudancaCoordenador || '',
+            data.mudancaCoordenador === 'Sim' ? (data.antigoCoordenador || '').trim() : '',
             data.situacao,
             data.vigenciaInicio || null,
             data.vigenciaFim || null,
@@ -109,6 +111,8 @@ exports.getFormularios = async (req, res) => {
                 f.id,
                 n.nome AS nucleo_nome,
                 f.coordenador_selecionado,
+                f.mudanca_coordenador,
+                f.antigo_coordenador,
                 f.situacao,
                 f.vigencia_inicio,
                 f.vigencia_fim,

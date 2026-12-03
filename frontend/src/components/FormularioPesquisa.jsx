@@ -21,6 +21,7 @@ export default function FormularioPesquisa() {
   const [formData, setFormData] = useState({
     nucleoId: '', situacao: '', vigenciaInicio: '', vigenciaFim: '',
     escopo: '', coordenadorSelecionado: '',
+    mudancaCoordenador: '', antigoCoordenador: '',
     atividades: [{ atividade: '', documentos: '', situacao: '' }],
     
     procedencia: [], detalheProcedencia: '', 
@@ -75,6 +76,9 @@ export default function FormularioPesquisa() {
         const atualizado = { ...prev, [name]: value };
         if (name === 'realizaBackup' && value === 'Não') {
           atualizado.periodicidadeBackup = '';
+        }
+        if (name === 'mudancaCoordenador' && value !== 'Sim') {
+          atualizado.antigoCoordenador = '';
         }
         return atualizado;
       });
@@ -198,6 +202,48 @@ export default function FormularioPesquisa() {
               {coordenadoresUnicos.map((c, i) => <option key={i} value={c}>{c}</option>)}
             </select>
           </div>
+        </div>
+
+        <div className="mb-6 mt-4">
+          <div className="flex items-center mb-2">
+            <label className="block font-semibold">Houve mudança de Coordenador?</label>
+            <TooltipInfo texto="Informe se houve alteração na coordenação do núcleo durante o período diagnosticado." />
+          </div>
+          <div className="flex gap-4">
+            <label className="flex items-center cursor-pointer">
+              <input
+                type="radio"
+                name="mudancaCoordenador"
+                value="Sim"
+                checked={formData.mudancaCoordenador === 'Sim'}
+                onChange={handleChange}
+                className="mr-2"
+              />
+              Sim
+            </label>
+            <label className="flex items-center cursor-pointer">
+              <input
+                type="radio"
+                name="mudancaCoordenador"
+                value="Não"
+                checked={formData.mudancaCoordenador === 'Não'}
+                onChange={handleChange}
+                className="mr-2"
+              />
+              Não
+            </label>
+          </div>
+          {formData.mudancaCoordenador === 'Sim' && (
+            <input
+              type="text"
+              name="antigoCoordenador"
+              value={formData.antigoCoordenador}
+              onChange={handleChange}
+              placeholder="Escreva o nome do antigo coordenador"
+              required
+              className="w-full border p-2 rounded mt-3 outline-none focus:border-blue-500 bg-white"
+            />
+          )}
         </div>
 
         <div className="flex items-center mb-2 mt-6">
