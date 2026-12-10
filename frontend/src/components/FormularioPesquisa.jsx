@@ -14,9 +14,13 @@ const TooltipInfo = ({ texto }) => (
   </div>
 );
 
+const OUTRO_ANTIGO = '__outro__';
+
 export default function FormularioPesquisa() {
   const [nucleos, setNucleos] = useState([]);
   const [coordenadores, setCoordenadores] = useState([]);
+  // Valor do select de antigo coordenador ('' | nome da lista | OUTRO_ANTIGO)
+  const [opcaoAntigoCoordenador, setOpcaoAntigoCoordenador] = useState('');
 
   const [formData, setFormData] = useState({
     nucleoId: '', situacao: '', vigenciaInicio: '', vigenciaFim: '',
@@ -79,6 +83,7 @@ export default function FormularioPesquisa() {
         }
         if (name === 'mudancaCoordenador' && value !== 'Sim') {
           atualizado.antigoCoordenador = '';
+          setOpcaoAntigoCoordenador('');
         }
         return atualizado;
       });
@@ -114,14 +119,30 @@ export default function FormularioPesquisa() {
       .flatMap((coord) => coord.split(' e ').map((nome) => nome.trim()))
   )].sort();
 
+  // Antigos coordenadores vindos da planilha: prioriza os do núcleo selecionado;
+  // se o núcleo não tiver histórico, oferece todos os antigos cadastrados.
+  const nucleoAtual = nucleos.find((n) => n.id.toString() === formData.nucleoId);
+  const antigosDoNucleo = Array.isArray(nucleoAtual?.antigos_coordenadores) ? nucleoAtual.antigos_coordenadores : [];
+  const opcoesAntigosCoordenadores = antigosDoNucleo.length > 0
+    ? antigosDoNucleo
+    : [...new Set(nucleos.flatMap((n) => (Array.isArray(n.antigos_coordenadores) ? n.antigos_coordenadores : [])))].sort();
+
+  const handleAntigoCoordenadorSelect = (e) => {
+    const valor = e.target.value;
+    setOpcaoAntigoCoordenador(valor);
+    setFormData(prev => ({ ...prev, antigoCoordenador: valor === OUTRO_ANTIGO ? '' : valor }));
+  };
+
   const handleNucleoChange = (e) => {
     const idSelecionado = e.target.value;
     const nucleoCompleto = nucleos.find((n) => n.id.toString() === idSelecionado);
     
+    setOpcaoAntigoCoordenador('');
     setFormData({
       ...formData,
       nucleoId: idSelecionado,
-      coordenadorSelecionado: nucleoCompleto ? nucleoCompleto.coordenador : ''
+      coordenadorSelecionado: nucleoCompleto ? nucleoCompleto.coordenador : '',
+      antigoCoordenador: ''
     });
   };
 
@@ -233,7 +254,22 @@ export default function FormularioPesquisa() {
               Não
             </label>
           </div>
-          {formData.mudancaCoordenador === 'Sim' && (
+          {formData.mudancaCoordenador === 'Sim' && opcoesAntigosCoordenadores.length > 0 && (
+            <select
+              value={opcaoAntigoCoordenador}
+              onChange={handleAntigoCoordenadorSelect}
+              required
+              className="w-full border p-2 rounded mt-3 outline-none focus:border-blue-500 bg-white"
+            >
+              <option value="">Selecione o antigo coordenador</option>
+              {opcoesAntigosCoordenadores.map((nome) => (
+                <option key={nome} value={nome}>{nome}</option>
+              ))}
+              <option value={OUTRO_ANTIGO}>Outro (escrever o nome)</option>
+            </select>
+          )}
+          {formData.mudancaCoordenador === 'Sim' &&
+            (opcoesAntigosCoordenadores.length === 0 || opcaoAntigoCoordenador === OUTRO_ANTIGO) && (
             <input
               type="text"
               name="antigoCoordenador"

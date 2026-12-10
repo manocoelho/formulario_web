@@ -3,7 +3,7 @@ const db = require('../config/db');
 // Busca a lista de núcleos no banco para preencher o <select> do frontend
 exports.getNucleos = async (req, res) => {
     try {
-        const result = await db.query('SELECT id, nome, coordenador FROM nucleos ORDER BY nome ASC');
+        const result = await db.query('SELECT id, nome, coordenador, antigos_coordenadores FROM nucleos ORDER BY nome ASC');
         res.json(result.rows);
     } catch (error) {
         console.error('Erro ao buscar núcleos:', error);
